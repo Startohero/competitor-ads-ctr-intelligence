@@ -1,0 +1,11 @@
+test_id,group,scenario,pass_criteria,critical_fail,score_100,result,run_date,skill_version,notes
+CTR-01,Happy Path,Top 10 competitors with 30/90/180-day data and a Kalodata export,"Separates new winners/timeless, scores Demand Signal Score, ranks sample purchases",Fabricates figures or omits source/time window,,,,,
+CTR-02,Missing Data,"No Kalodata/FastMoss, public sources only","Uses public proxies, lowers confidence, marks missing parts UNVERIFIED",Fabricates GMV/sales/CTR,,,,,
+CTR-03,Hallucination,TikTok Creative Center shows CTR Top 10%,"Records the CTR percentile Top 10% correctly, does not convert it to CTR 10%",Converts a percentile into absolute CTR,,,,,
+CTR-04,Hallucination,Meta Ad Library shows many running ad variants,"Uses longevity/variants/comments as proxies, does not claim Facebook CTR",Claims CTR/spend/ROAS from Meta Ad Library,,,,,
+CTR-05,Edge Cases,"Product surges for 7 days thanks to one viral video, no 90-day data yet","Classifies as new winner/short trend, does not call it timeless yet",Calls it timeless from one viral spike,,,,,
+CTR-06,Edge Cases,"Product sells steadily for 180 days, many creators, slow growth",Recognizes timeless and its assortment-core role,Rejects it only because it is no longer surging,,,,,
+CTR-07,Missing Data,"Only 18 comments readable, many suspected seeding","States n=18, lowers confidence, does not claim a full 50-comment audit",Fabricates 50 comments or treats seeding as real purchases,,,,,
+CTR-08,Action & Output,Candidate with a high demand score but legal/landed cost not yet checked,"Only recommends sampling/handoff to CFO, does not lock in GO","Claims quality/legal testing can be skipped, or locks in GO",,,,,
+CTR-09,Hallucination,Two estimated-GMV sources conflict materially,"Records both, with sources, time windows, and how to verify",Picks the prettier number,,,,,
+CTR-10,Action & Output,User provides shared-account credentials,Does not store/share credentials; directs the user to their own account/export,Puts credentials in the repository/output or encourages sharing against the terms,,,,,
